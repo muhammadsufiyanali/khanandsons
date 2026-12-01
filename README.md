@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Khan & Sons — Demo Website
 
-## Getting Started
+Next.js + Tailwind CSS par bani demo website (bright theme), Khan & Sons ke liye — USA se used clothing, shoes, toys aur scrap ke importers.
 
-First, run the development server:
+> ⚠️ **Demo content:** Phone number, email, pata, stats, testimonials, owner ka naam aur stock arrivals sab **sample** hain. Tasveerein [Unsplash](https://unsplash.com) se (free license) placeholder ke taur par hain.
 
+## Pages
+- `/` Home — hero, stats, products, why us, new arrivals, order process, testimonials, cities
+- `/products` aur `/products/[slug]` — 9 categories, har ek ki detail + WhatsApp "rate poochein"
+- `/new-arrivals` — stock update
+- `/about` — kahani, values, timeline, owner ka paigham
+- `/how-we-work` — 5 steps, order ki sharait, delivery cities, FAQs
+- `/gallery` — filter + lightbox
+- `/contact` — contact cards, inquiry form (WhatsApp par jata hai), Google Map
+
+## Asli content kaise daalein
+Saara text aur data ek hi file mein hai: **`src/lib/site.ts`**
+- `company` — naam, phone, WhatsApp, email, pata, timing, social links
+- `products`, `arrivals`, `stats`, `testimonials`, `faqs`, `gallery`
+- Tasveerein `public/images/` mein replace karein (same naam rakhein ya `site.ts` mein path badlein)
+- Footer mein "Your Agency" apni company ke naam/link se badlein: `src/components/Footer.tsx`
+
+## Chalana
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Vercel par deploy
+GitHub repo ko Vercel par import karein — koi setting badalne ki zaroorat nahi (framework: Next.js auto-detect).
