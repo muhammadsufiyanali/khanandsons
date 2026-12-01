@@ -56,8 +56,7 @@ export default function Footer() {
       <div className="border-t border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-xs text-slate-500 sm:flex-row">
           <p>© {company.copyrightYear} {company.name}. All rights reserved.</p>
-          {/* Apni company ka naam / link yahan daalein */}
-          <p>Designed &amp; Developed by <a href="#" className="font-semibold text-brand-700 hover:underline">Your Agency</a></p>
+          <p>Designed &amp; Developed by <a href="https://saconsultancy.pk/futurevision/" target="_blank" rel="noopener" className="font-semibold text-brand-700 hover:underline">Future Vision Enterprises (SMC-Pvt) Ltd</a></p>
         </div>
       </div>
     </footer>

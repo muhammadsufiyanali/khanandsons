@@ -18,7 +18,7 @@ Saara text aur data ek hi file mein hai: **`src/lib/site.ts`**
 - `company` — naam, phone, WhatsApp, email, pata, timing, social links
 - `products`, `arrivals`, `stats`, `testimonials`, `faqs`, `gallery`
 - Tasveerein `public/images/` mein replace karein (same naam rakhein ya `site.ts` mein path badlein)
-- Footer mein "Your Agency" apni company ke naam/link se badlein: `src/components/Footer.tsx`
+- Footer credit: `src/components/Footer.tsx` (Future Vision Enterprises)
 
 ## Chalana
 ```bash
