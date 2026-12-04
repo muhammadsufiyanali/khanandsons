@@ -1,41 +1,29 @@
 import type { Metadata } from "next";
-import { Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
+import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
-const nastaliq = Noto_Nastaliq_Urdu({ variable: "--font-nastaliq", subsets: ["arabic"], weight: ["400", "600"] });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["400", "700"] });
+const source = Source_Sans_3({ variable: "--font-source", subsets: ["latin"], weight: ["400", "600", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
   ),
-  title: {
-    default: "Khan & Sons — USA Used Clothing & Shoes Importers in Pakistan",
-    template: "%s | Khan & Sons",
-  },
+  title: "Khan & Sons — Importers of Used Clothing, Shoes & Recyclables | Pakistan",
   description:
-    "Khan & Sons: America se original used clothing (landa), credential, shoes, accessories, toys aur plastic scrap ke direct importers. Poore Pakistan mein wholesale supply.",
-  keywords: ["landa wholesale", "used clothing Pakistan", "credential", "used shoes wholesale", "Khan & Sons", "Karachi importer"],
+    "Khan & Sons imports used clothing, credential loads, shoes, accessories, toys and plastic scrap directly from the USA and supplies wholesalers across Pakistan.",
   openGraph: {
-    title: "Khan & Sons — USA se Direct Import",
-    description: "Used clothing, credential, shoes, toys aur scrap — poore Pakistan mein wholesale supply.",
-    images: ["/images/hero-ship.jpg"],
+    title: "Khan & Sons — Importers & Wholesalers",
+    description: "Used clothing, credential, shoes, accessories, toys and recyclables — sourced from the USA, supplied across Pakistan.",
+    images: ["/images/hero.jpg"],
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${nastaliq.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
-      </body>
+    <html lang="en" className={`${playfair.variable} ${source.variable} antialiased`}>
+      <body className="font-sans text-[16.5px]">{children}</body>
     </html>
   );
 }

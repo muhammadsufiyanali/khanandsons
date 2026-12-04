@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { products, whatsappLink } from "@/lib/site";
-import { WhatsAppIcon } from "./Icons";
+import { company, whatsappLink } from "@/lib/site";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -11,49 +10,38 @@ export default function ContactForm() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const msg = [
-      "Assalam o Alaikum Khan & Sons,",
-      `Naam: ${f.get("name")}`,
-      `Shehar: ${f.get("city")}`,
+      `Hello ${company.name},`,
+      `Name: ${f.get("name")}`,
       `Phone: ${f.get("phone")}`,
-      `Maal: ${f.get("product")}`,
-      `Quantity: ${f.get("qty") || "-"}`,
-      `Message: ${f.get("message") || "-"}`,
+      `Email: ${f.get("email") || "-"}`,
+      "",
+      `${f.get("message")}`,
     ].join("\n");
     window.open(whatsappLink(msg), "_blank", "noopener,noreferrer");
     setSent(true);
+    e.currentTarget.reset();
   }
 
-  const input = "mt-1.5 w-full rounded-xl border-0 bg-slate-50 px-4 py-3 text-ink ring-1 ring-slate-200 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500";
+  const field = "w-full border border-neutral-300 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-neutral-400 focus:border-ink focus:outline-none";
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
-      <label className="text-sm font-semibold text-slate-700">Aap ka Naam *
-        <input name="name" required className={input} placeholder="Muhammad Ali" />
-      </label>
-      <label className="text-sm font-semibold text-slate-700">Phone / WhatsApp *
-        <input name="phone" type="tel" required className={input} placeholder="03XX XXXXXXX" />
-      </label>
-      <label className="text-sm font-semibold text-slate-700">Shehar *
-        <input name="city" required className={input} placeholder="Lahore" />
-      </label>
-      <label className="text-sm font-semibold text-slate-700">Kaunsa Maal?
-        <select name="product" className={input} defaultValue={products[0].name}>
-          {products.map((p) => <option key={p.slug}>{p.name}</option>)}
-          <option>Other / Mix</option>
-        </select>
-      </label>
-      <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Quantity (bales / container)
-        <input name="qty" className={input} placeholder="Maslan: 20 bales ya 1 container" />
-      </label>
-      <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Message
-        <textarea name="message" rows={4} className={input} placeholder="Apni zaroorat tafseel se likhein..." />
-      </label>
-      <div className="sm:col-span-2">
-        <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 font-bold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 sm:w-auto">
-          <WhatsAppIcon /> WhatsApp par Bhejein
-        </button>
-        {sent && <p className="mt-3 text-sm font-semibold text-brand-700" role="status">Shukriya! WhatsApp khul gaya hai — message send kar dein, hum jald jawab denge.</p>}
-      </div>
+    <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+      <label className="sr-only" htmlFor="name">Name</label>
+      <input id="name" name="name" required placeholder="Name *" className={field} />
+      <label className="sr-only" htmlFor="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" required placeholder="Phone *" className={field} />
+      <label className="sr-only" htmlFor="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="Email address" className={`${field} sm:col-span-2`} />
+      <label className="sr-only" htmlFor="message">Message</label>
+      <textarea id="message" name="message" required rows={5} placeholder="Tell us which items and quantity you need *" className={`${field} sm:col-span-2`} />
+      <button type="submit" className="bg-ink py-3.5 text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:bg-neutral-700 sm:col-span-2">
+        Send Enquiry
+      </button>
+      {sent && (
+        <p role="status" className="text-sm text-neutral-600 sm:col-span-2">
+          Thank you. WhatsApp has opened with your enquiry — please press send and our team will respond shortly.
+        </p>
+      )}
     </form>
   );
 }

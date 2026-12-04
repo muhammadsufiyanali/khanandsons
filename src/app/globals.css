@@ -1,29 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-urdu: var(--font-nastaliq), serif;
-
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-800: #065f46;
-  --color-brand-900: #064e3b;
-
-  --color-accent-50: #fffbeb;
-  --color-accent-100: #fef3c7;
-  --color-accent-400: #fbbf24;
-  --color-accent-500: #f59e0b;
-  --color-accent-600: #d97706;
-
-  --color-ink: #0f172a;
+  --font-sans: var(--font-source), "Source Sans Pro", Arial, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --color-paper: #f9f9f9;
+  --color-ink: #111111;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -31,8 +17,15 @@ body {
   color: var(--color-ink);
 }
 
-.urdu {
-  font-family: var(--font-urdu);
-  direction: rtl;
-  line-height: 2.1;
+/* Section heading with the short underline bar, as on the reference theme */
+.title-bar::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin: 18px auto 0;
+  background: currentColor;
+}
+.title-bar-left::after {
+  margin-left: 0;
 }

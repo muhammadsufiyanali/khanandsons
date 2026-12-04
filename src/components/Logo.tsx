@@ -1,19 +1,13 @@
-import Link from "next/link";
-
-export default function Logo({ light = false }: { light?: boolean }) {
+export default function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Khan & Sons — Home">
-      <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-md shadow-brand-700/30">
-        <span className="text-[15px] font-extrabold tracking-tight">K<span className="text-accent-400">&amp;</span>S</span>
+    <a href="#home" className="flex items-center gap-3" aria-label="Khan & Sons — back to top">
+      <span className={`flex h-12 w-14 shrink-0 items-center justify-center whitespace-nowrap border-2 font-serif text-base font-bold ${dark ? "border-ink text-ink" : "border-white text-white"}`}>
+        K<span className="text-[0.8em]">&amp;</span>S
       </span>
-      <span className="leading-tight">
-        <span className={`block text-lg font-extrabold tracking-tight ${light ? "text-white" : "text-ink"}`}>
-          Khan <span className="text-accent-500">&amp;</span> Sons
-        </span>
-        <span className={`block text-[10.5px] font-semibold uppercase tracking-[0.18em] ${light ? "text-brand-200" : "text-brand-700"}`}>
-          Importers · Wholesalers
-        </span>
+      <span className={`leading-tight ${dark ? "text-ink" : "text-white"}`}>
+        <span className="block font-serif text-xl font-bold tracking-wide">KHAN &amp; SONS</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.3em] opacity-80">Importers · Wholesalers</span>
       </span>
-    </Link>
+    </a>
   );
 }
