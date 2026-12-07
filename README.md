@@ -1,12 +1,12 @@
 # Khan & Sons — Website (Demo v2)
 
-One-page website for **Khan & Sons**, importers and wholesalers of used clothing, footwear, accessories, toys and plastic scrap. Built with Next.js + Tailwind CSS.
+One-page website for **Khan & Sons**, bulk buyers and importers of used clothing, footwear, accessories, toys and plastic scrap. The site is aimed at suppliers/vendors who sell loads to Khan & Sons. Built with Next.js + Tailwind CSS.
 
 The layout follows the client's reference theme (full-screen hero, serif section headings with underline bar, black product section, gallery, cards, contact form) with a cleaner, professional English version.
 
 > The first demo (bright multi-page theme) is kept on the `demo-v1` branch.
 
-> ⚠️ **Demo content:** phone number, email, address and figures are placeholders. Photos are free-licence images used as stand-ins — replace them with the client's own photos before going live.
+> ⚠️ **Demo content:** phone number, email and figures are placeholders. Photos are free-licence images used as stand-ins — replace them with the client's own photos before going live.
 
 ## Sections
 Home · About Us · Loading in Containers & Trailers · Our Products (Mixed Rags, Credential, Premium Shoes, Single & Paired Shoes, Accessories) · More Items · Scrap Items · Contact Us

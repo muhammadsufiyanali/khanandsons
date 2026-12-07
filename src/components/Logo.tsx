@@ -6,7 +6,7 @@ export default function Logo({ dark = false }: { dark?: boolean }) {
       </span>
       <span className={`leading-tight ${dark ? "text-ink" : "text-white"}`}>
         <span className="block font-serif text-xl font-bold tracking-wide">KHAN &amp; SONS</span>
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.3em] opacity-80">Importers · Wholesalers</span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.3em] opacity-80">Importers · Bulk Buyers</span>
       </span>
     </a>
   );

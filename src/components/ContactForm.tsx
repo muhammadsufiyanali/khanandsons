@@ -33,13 +33,13 @@ export default function ContactForm() {
       <label className="sr-only" htmlFor="email">Email address</label>
       <input id="email" name="email" type="email" placeholder="Email address" className={`${field} sm:col-span-2`} />
       <label className="sr-only" htmlFor="message">Message</label>
-      <textarea id="message" name="message" required rows={5} placeholder="Tell us which items and quantity you need *" className={`${field} sm:col-span-2`} />
+      <textarea id="message" name="message" required rows={5} placeholder="Describe the load you can offer — item, grade, quantity and packing *" className={`${field} sm:col-span-2`} />
       <button type="submit" className="bg-ink py-3.5 text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:bg-neutral-700 sm:col-span-2">
-        Send Enquiry
+        Send Your Offer
       </button>
       {sent && (
         <p role="status" className="text-sm text-neutral-600 sm:col-span-2">
-          Thank you. WhatsApp has opened with your enquiry — please press send and our team will respond shortly.
+          Thank you. WhatsApp has opened with your offer — please press send and the Khan & Sons team will respond shortly.
         </p>
       )}
     </form>

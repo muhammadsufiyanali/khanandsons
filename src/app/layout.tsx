@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
   ),
-  title: "Khan & Sons — Importers of Used Clothing, Shoes & Recyclables | Pakistan",
+  title: "Khan & Sons — Bulk Buyers & Importers of Used Clothing, Shoes & Recyclables",
   description:
-    "Khan & Sons imports used clothing, credential loads, shoes, accessories, toys and plastic scrap directly from the USA and supplies wholesalers across Pakistan.",
+    "Khan & Sons buys full container loads of used clothing, credential, shoes, accessories, toys and plastic scrap directly from suppliers. Send us your offer.",
   openGraph: {
-    title: "Khan & Sons — Importers & Wholesalers",
-    description: "Used clothing, credential, shoes, accessories, toys and recyclables — sourced from the USA, supplied across Pakistan.",
+    title: "Khan & Sons — Bulk Buyers & Importers",
+    description: "Khan & Sons buys used clothing, credential, shoes, accessories, toys and recyclables by the container load.",
     images: ["/images/hero.jpg"],
     type: "website",
   },
